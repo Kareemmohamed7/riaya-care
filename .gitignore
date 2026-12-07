@@ -2,3 +2,15 @@ node_modules/
 .DS_Store
 *.pw
 .env
+.surge/
+CNAME
+*.pw
+probe*.js
+setval*.js
+p[0-9].sql
+patch_t2*.py
+apply.py
+build_*.py
+check_db.sh
+run_test.sh
+t2.js
