@@ -1,51 +1,28 @@
-# رعاية — مساعد كبار السن (Riaya Care)
+# Riaya Care · رعاية — elder-care PWA
 
-تطبيق ويب (PWA) عربي لكبار السن وأسرهم: تذكير الأدوية والمواعيد، سجل الجرعات، ألعاب ذاكرة،
-مساعد محادثة، متابعة من مقدم الرعاية، ولوحة إدارة.
+Arabic RTL progressive web app for older people and their families: medication and appointment reminders, caregiver linking, SOS with live location, memory games and an admin dashboard. Supabase (Postgres) backend with row-level security and scheduled reminders.
 
-Live: https://riaya-care-masr.surge.sh
+![Riaya Care · رعاية — elder-care PWA preview](docs/preview.png)
 
-## المزايا
-- تسجيل بثلاثة أدوار: مريض، مقدم رعاية، مدير.
-- ربط مقدم الرعاية بالمريض بكود من 6 أرقام.
-- أدوية بمواعيد متعددة + تسجيل "أخدت الدواء" (سجل يومي).
-- تذكيرات تلقائية كل دقيقة على السيرفر (pg_cron) + تنبيه للجرعات الفايتة لمقدم الرعاية.
-- مواعيد الدكتور، أرقام طوارئ ثابتة (123/122/180) + أرقام يضيفها المستخدم.
-- SOS بمكان المريض الحالي، ويظهر فورًا في لوحة مقدم الرعاية (تحديث لحظي).
-- ألعاب ذاكرة (أرقام/كلمات) بنقاط محفوظة.
-- مساعد محادثة بقواعد جاهزة (أكل، نوم، صحة) + تنبيه طوارئ. فيه hook لربط أي API لاحقًا.
-- صور وفيديوهات العيلة.
-- خط كبير وقراءة صوتية (Web Speech).
-- لوحة إدارة: إحصائيات، إدارة المستخدمين (إيقاف/حذف)، سجل النشاط، إدارة النصائح.
-- إشعارات Web Push (Service Worker + Edge Function).
+**Live:** https://riaya-care.vercel.app
 
-## التقنية
-- واجهة: HTML/CSS/JS بدون build step، PWA (manifest + service worker).
-- قاعدة بيانات ومصادقة: Supabase (Postgres + RLS + Realtime + Auth).
-- إشعارات: Supabase Edge Function (Deno) + VAPID.
-- الملفات:
-  - `index.html`, `style.css`, `js/*` الواجهة
-  - `js/config.js` إعدادات المشروع (URL + publishable key + VAPID public key)
-  - `schema2.sql` الجداول والصلاحيات والـtriggers والـcron (idempotent)
-  - `fn/index.ts` دالة الإشعارات
-  - `seed.sql` بيانات تجريبية
+## What it does
 
-## التشغيل محليًا
-```bash
-python3 -m http.server 8080
-# ثم افتح http://localhost:8080
-```
+- Three roles: patient, caregiver and admin, linked with a six-digit code
+- Medication schedules, daily dose log and reminders (pg_cron)
+- Doctor appointments, emergency numbers and an SOS button with live location
+- Memory games, family photos, large type and speech reading
+- Admin dashboard with user management and an activity log
 
-## قاعدة البيانات
-شغّل `schema2.sql` في SQL Editor بمشروع Supabase، ثم `grant` (موجودة في نهاية الملف)،
-ثم `seed.sql` لبيانات الديمو. الدالة `run_reminders()` تعمل كل دقيقة عبر pg_cron.
+## Stack
 
-## الإشعارات
-```bash
-supabase functions deploy push --no-verify-jwt
-```
-الـtrigger `notif_push` بينادي الدالة بهيدر `x-push-secret`.
+`HTML/CSS/JavaScript` · `PWA + service worker` · `Supabase (Postgres, RLS, pg_cron)`
 
-## ملاحظات
-- على آيفون، الإشعارات تحتاج "إضافة إلى الشاشة الرئيسية" (iOS 16.4+).
-- أزرار الدخول التجريبي في شاشة الدخول للديمو فقط — تُزال قبل أي إطلاق حقيقي.
+## بالعربي
+
+- تطبيق PWA عربي لكبار السن: تذكير أدوية ومواعيد، ربط مقدم الرعاية بكود، SOS بموقع لحظي، ألعاب ذاكرة، ولوحة إدارة.
+- الـbackend على Supabase مع RLS وpg_cron للتذكيرات.
+
+## Notes
+
+The sign-in screen has one-click demo accounts for each role.
